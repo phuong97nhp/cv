@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nguyễn Hoàng Phương CV</title>
+<meta name="description" content="Nguyễn Hoàng Phương · Senior Full-Stack PHP & Mobile App Developer">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+SC:wght@400;500;700;800&display=swap">
+<link id="fontlink" rel="stylesheet" href="">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="prog" id="prog" aria-hidden="true"></div>
+<div class="mesh" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="dots" aria-hidden="true"></div>
+<div class="glow" id="glow" aria-hidden="true"></div>
+
+<header class="top">
+  <div class="bar">
+    <a class="logo" href="#top" aria-label="Top">NHP</a>
+    <nav class="nav" id="nav"></nav>
+    <div class="langs" id="langs" role="group" aria-label="Language"></div>
+    <div class="exp" id="exp">
+      <button class="btn dark" id="expBtn" aria-haspopup="true" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg><span id="expLbl">Xuất CV</span></button>
+      <div class="menu" id="menu" role="menu"></div>
+    </div>
+    <button class="icon-btn" id="gear" aria-label="Settings" title="Settings">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="app">
+  <section class="band hero" id="top">
+    <div class="wrap">
+      <p class="hello">Xin chào, tôi là</p>
+      <h1 class="name">Nguyễn Hoàng Phương</h1>
+      <p class="role">Senior Full-Stack PHP &amp; Mobile App Developer</p>
+      <noscript><p>Bật JavaScript để xem đầy đủ CV · Enable JavaScript to view the full CV.</p></noscript>
+    </div>
+  </section>
+</main>
+
+<footer id="foot"></footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div id="print" aria-hidden="true"></div>
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Settings" aria-hidden="true"></aside>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
