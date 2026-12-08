@@ -49,7 +49,7 @@ window.CV_CONFIG = {
     show: { phone: true, email: true, address: true, dob: true, facebook: true }
   },
 
-  photo: "",                          // ảnh đại diện, vd "photo.jpg" (đặt cạnh index.html); để trống = chữ viết tắt
+  photo: "",                          // để trống = dùng ảnh nhúng sẵn trong photo.js; hoặc đặt đường dẫn ảnh riêng, vd "anh-cua-toi.jpg"
   showSettingsButton: true,           // false = ẩn nút cài đặt với người xem
   showExportButton: true,             // nút Xuất PDF / Excel trên thanh trên cùng
   exportFileName: "Nguyen_Hoang_Phuong_CV"

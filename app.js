@@ -146,6 +146,7 @@ function render() {
     .map((k) => `<a href="#${k}" data-k="${k}">${esc(u.nav[k])}</a>`).join("");
   $("#langs").innerHTML = LANGS.map((c) => `<button data-lang="${esc(c)}" class="${I18N[c] === L ? "on" : ""}" aria-pressed="${I18N[c] === L}" title="${esc(I18N[c].meta.label)}">${esc(I18N[c].meta.short)}</button>`).join("");
   $("#gear").hidden = CFG.showSettingsButton === false;
+  if (CFG.photo) { $(".logo").innerHTML = `<img src="${esc(CFG.photo)}" alt="">`; $("#favicon").setAttribute("href", CFG.photo); }
   $("#exp").hidden = CFG.showExportButton === false;
   $("#expLbl").textContent = x.export || "Export";
   $("#menu").innerHTML = `<button data-export="pdf" role="menuitem">${ico("pdf")}${esc(x.pdf || "PDF")}</button><button data-export="xlsx" role="menuitem">${ico("xls")}${esc(x.excel || "Excel")}</button>`;
@@ -304,8 +305,16 @@ async function exportXlsx() {
     const trow = (vals, merge) => row(vals, { border: true, fill: z++ % 2 ? ZEBRA : "FFFFFFFF", merge, boldFirst: true });
 
     /* tiêu đề */
-    row([p.name], { merge: [1, 4], bold: true, size: 22, fill: AC, color: ONAC, valign: "middle", height: 44, indent: 1 });
-    row([p.title], { merge: [1, 4], bold: true, size: 12.5, fill: HI, color: ONHI, valign: "middle", height: 24 });
+    const hasPhoto = /^data:image\/(jpeg|png)/.test(CFG.photo || "");
+    const hm = hasPhoto ? [1, 3] : [1, 4];
+    row([p.name], { merge: hm, bold: true, size: 22, fill: AC, color: ONAC, valign: "middle", height: 44, indent: 1 });
+    row([p.title], { merge: hm, bold: true, size: 12.5, fill: HI, color: ONHI, valign: "middle", height: 24 });
+    if (hasPhoto) {
+      ws.mergeCells(1, 4, 2, 4);
+      ws.getCell(1, 4).fill = { type: "pattern", pattern: "solid", fgColor: { argb: AC } };
+      const id = wb.addImage({ base64: CFG.photo, extension: CFG.photo.includes("png") ? "png" : "jpeg" });
+      ws.addImage(id, { tl: { col: 3 + (W[3] * 7 + 5 - 100) / (W[3] * 7 + 5), row: 0.04 }, ext: { width: 86, height: 86 }, editAs: "oneCell" });
+    }
 
     /* thông tin */
     section(x.info || u.nav.contact);
@@ -443,6 +452,7 @@ function rerender() { save(); const o = document.body.classList.contains("open")
 function exportConfig() {
   const out = clone(CFG);
   out.defaultLanguage = curCode();
+  if (String(out.photo || "").startsWith("data:")) out.photo = "";
   out.theme = clone(S.theme); out.effects = clone(S.effects); out.sections = clone(S.sections);
   out.contact = Object.assign(clone(CFG.contact || {}), { show: clone(S.show) });
   return "window.CV_CONFIG = " + JSON.stringify(out, null, 2) + ";\n";
